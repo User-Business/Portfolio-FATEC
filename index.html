@@ -528,7 +528,7 @@ body{
 
           <div class="repo">
             <span>Repositório do projeto</span>
-            <a class="btn-repo" href="https://github.com/Byte-Benders-Fatec/CONFIRMAR-REPO-2024-1" target="_blank" rel="noopener">Acessar no GitHub</a>
+            <a class="btn-repo" href="https://github.com/Byte-Benders-Fatec/api-1sem-2024" target="_blank" rel="noopener">Acessar no GitHub</a>
           </div>
 
           <h3>Tecnologias Utilizadas</h3>
@@ -740,7 +740,7 @@ body{
 
           <p>A parceira deste projeto foi a <strong>AKAER</strong>, empresa de engenharia do setor aeronáutico que lida diariamente com um grande volume de documentos técnicos — normas, procedimentos internos, manuais, relatórios e documentos de fabricantes. O problema apresentado era o custo do processo manual de gestão desse acervo: cada documento precisa ser lido por um profissional, associado às normas e aos documentos relacionados já armazenados e etiquetado para facilitar buscas futuras. O trabalho consome horas, está sujeito a erros e, por envolver conteúdo sigiloso, não pode ser simplesmente enviado a serviços de IA externos.</p>
 
-          <p>A solução é o <strong>AkaVision</strong>, uma plataforma de classificação e consulta de documentos técnicos que roda inteiramente em <strong>infraestrutura local</strong>. O documento é enviado com seus metadados, passa por um fluxo de validação em que quem envia não pode aprovar o próprio arquivo e, depois de aprovado, é processado para busca semântica: o texto é extraído, dividido em trechos e convertido em vetores pelo modelo <strong>bge-m3</strong>, armazenados no <strong>PostgreSQL com pgvector</strong>. Sobre essa base, o usuário faz perguntas em linguagem natural e recebe respostas geradas por um <strong>LLM executado via Ollama</strong>, sempre citando documento, revisão e página. O acesso combina usuário, área e nível de sigilo (Público, Interno, Restrito e Confidencial), e a conformidade com a <strong>LGPD</strong> é tratada com banco separado para dados pessoais, termos de uso versionados e log de auditoria. O back-end foi construído em <strong>Python com Django</strong> e o front-end em <strong>Vue.js</strong>, ao longo de três Sprints.</p>
+          <p>A solução é o <strong>AkaVision</strong>, uma plataforma de classificação e consulta de documentos técnicos que roda inteiramente em <strong>infraestrutura local</strong>. O documento é enviado com seus metadados, recebe de uma <strong>rede neural</strong> a sugestão do seu tipo (Técnica, Jurídica, Normativa ou Quantitativa), que o usuário confirma ou troca, passa por um fluxo de validação em que quem envia não pode aprovar o próprio arquivo e, depois de aprovado, é processado para busca semântica: o texto é extraído, dividido em trechos e convertido em vetores pelo modelo <strong>bge-m3</strong>, armazenados no <strong>PostgreSQL com pgvector</strong>. Sobre essa base, o usuário faz perguntas em linguagem natural e recebe respostas geradas por um <strong>LLM executado via Ollama</strong>, sempre citando documento, revisão e página. O acesso combina usuário, área e nível de sigilo (Público, Interno, Restrito e Confidencial), e a conformidade com a <strong>LGPD</strong> é tratada com banco separado para dados pessoais, termos de uso versionados e log de auditoria. O back-end foi construído em <strong>Python com Django</strong> e o front-end em <strong>Vue.js</strong>, ao longo de três Sprints.</p>
 
           <div class="repo">
             <span>Repositório do projeto</span>
@@ -754,22 +754,30 @@ body{
             <div class="tech"><b>PostgreSQL e pgvector</b><small>Acervo, metadados e busca vetorial</small></div>
             <div class="tech"><b>Ollama</b><small>Modelos locais bge-m3 (embeddings) e Llama 3.2</small></div>
             <div class="tech"><b>PyMuPDF</b><small>Extração de texto página a página dos PDFs</small></div>
+            <div class="tech"><b>TensorFlow e NumPy</b><small>Treino da rede neural no Colab e execução no back-end</small></div>
             <div class="tech"><b>Docker</b><small>Bancos de acervo e de dados pessoais isolados</small></div>
+            <div class="tech"><b>VirtualBox e GitHub Actions</b><small>Deploy em três VMs: front, back e IA</small></div>
             <div class="tech"><b>Jira</b><small>Gestão das Sprints e das User Stories</small></div>
           </div>
 
           <h3>Contribuições Pessoais</h3>
-          <p>Atuei como integrante do <strong>Dev Team</strong>, com foco no back-end e na parte de inteligência artificial. Na primeira Sprint, construí a base do <strong>pipeline de RAG</strong> do projeto: scripts para baixar um acervo de normas técnicas públicas do EverySpec, extrair o texto dos PDFs, dividir o conteúdo em trechos com filtro de qualidade, gerar os embeddings com o bge-m3 e gravá-los no PostgreSQL com pgvector. Em seguida, desenvolvi o <strong>endpoint de perguntas</strong>, que busca os trechos mais relevantes, envia o contexto ao LLM local e devolve a resposta com as fontes citadas, registrando os tempos de busca e de geração para acompanhar a meta de desempenho. Também integrei a tela de perguntas do front-end em Vue.js a esse endpoint.</p>
+          <p>Atuei como integrante do <strong>Dev Team</strong>, com foco no back-end e responsável, praticamente sozinho, por toda a parte de <strong>inteligência artificial</strong> do produto. Na primeira Sprint, construí a base do <strong>pipeline de RAG</strong> do projeto: scripts para baixar um acervo de normas técnicas públicas do EverySpec, extrair o texto dos PDFs, dividir o conteúdo em trechos com filtro de qualidade, gerar os embeddings com o bge-m3 e gravá-los no PostgreSQL com pgvector. Em seguida, desenvolvi o <strong>endpoint de perguntas</strong>, que busca os trechos mais relevantes, envia o contexto ao LLM local e devolve a resposta com as fontes citadas, registrando os tempos de busca e de geração para acompanhar a meta de desempenho. Também integrei a tela de perguntas do front-end em Vue.js a esse endpoint.</p>
 
           <p>Na segunda Sprint, implementei a <strong>persistência do upload</strong> de documentos, com validação dos dezesseis campos obrigatórios definidos pelo cliente, gravação do arquivo em pasta privada, controle de duplicidade por identificador e revisão e endpoints de opções para os campos do formulário. Desenvolvi o <strong>processamento automático do documento aprovado</strong>, que, ao fim da validação, extrai, fragmenta e vetoriza o documento em segundo plano, deixando-o disponível para consulta pela IA. Por fim, trabalhei no <strong>log de auditoria</strong> exigido pela LGPD, gravado automaticamente por signals do Django e sem armazenar nenhum dado pessoal. Todas as entregas foram acompanhadas de testes automatizados e documentação.</p>
+
+          <p>Na terceira Sprint, foquei na confiabilidade das respostas. <strong>Restringi a IA aos trechos recuperados</strong>: sem trecho acima da similaridade mínima, o modelo nem é chamado, e uma resposta que não cita nenhum trecho enviado vira o aviso de "não encontrei". Implementei o <strong>registro da origem de cada resposta</strong>, separando o trecho literal do documento da interpretação feita pela IA. Na infraestrutura, montei o <strong>deploy em três VMs</strong> (front, back e IA) com runner do GitHub Actions em cada uma, deixando o Ollama em uma máquina dedicada da rede interna.</p>
+
+          <p>Por fim, desenvolvi sozinho a <strong>rede neural que sugere o tipo do documento</strong> no momento do upload. Coletei 183 documentos públicos (EverySpec, NASA e Federal Register), rotulei nas quatro categorias, treinei o modelo no Google Colab com TensorFlow e integrei o resultado ao back-end e à tela de upload. A rede recebe o vetor de 1024 dimensões gerado pelo bge-m3 a partir do começo do texto, passa por uma camada oculta de 64 neurônios e devolve a probabilidade de cada tipo. Nos 37 documentos separados para teste, chegou a <strong>81,1% de acurácia</strong>, com os erros concentrados entre Técnica e Quantitativa.</p>
 
           <h3>Hard Skills</h3>
           <div class="hards">
             <div class="hard"><div><b>RAG e LLM local (Ollama)</b><small>Construí o pipeline de extração, fragmentação, embeddings e geração de respostas com citação de fontes, sem depender de APIs externas.</small></div><span class="nivel inter">Intermediário</span></div>
+            <div class="hard"><div><b>Redes neurais (TensorFlow)</b><small>Montei o conjunto de dados, treinei e avaliei o classificador de tipo de documento e levei a inferência para o back-end com NumPy.</small></div><span class="nivel basico">Básico</span></div>
             <div class="hard"><div><b>Python e Django</b><small>Desenvolvi endpoints, serviços, models, migrations e signals da API, com autenticação por token.</small></div><span class="nivel inter">Intermediário</span></div>
             <div class="hard"><div><b>PostgreSQL e pgvector</b><small>Modelei o armazenamento de trechos e vetores e implementei a busca por similaridade sobre o acervo.</small></div><span class="nivel inter">Intermediário</span></div>
             <div class="hard"><div><b>Testes automatizados</b><small>Escrevi testes para upload, perguntas, processamento automático e auditoria, cobrindo os cenários de erro de cada fluxo.</small></div><span class="nivel inter">Intermediário</span></div>
             <div class="hard"><div><b>LGPD e auditoria</b><small>Implementei o log de ações imutável que registra quem fez o quê sem guardar nome, e-mail ou valores de campos.</small></div><span class="nivel basico">Básico</span></div>
+            <div class="hard"><div><b>Deploy em VMs e CI/CD</b><small>Separei front, back e IA em três VMs no VirtualBox, com firewall por função e deploy automático via GitHub Actions.</small></div><span class="nivel basico">Básico</span></div>
           </div>
 
           <h3>Soft Skills</h3>
@@ -780,6 +788,8 @@ body{
           <p><strong>Documentação como forma de comunicação.</strong> Como o restante do time dependia do pipeline sem necessariamente conhecer seus detalhes, fiz questão de documentar cada etapa, as variáveis de configuração e os motivos das decisões tomadas. Isso reduziu dúvidas repetidas e permitiu que outros integrantes executassem e reaproveitassem o pipeline sem precisar de mim para cada passo.</p>
 
           <p><strong>Trabalho dentro das decisões de produto.</strong> Sem o papel de PO, passei a receber as regras de negócio já definidas — como a separação entre trecho extraído e interpretação da IA ou a proibição de expor dados pessoais no log. Aprendi a respeitar essas decisões mesmo quando outra solução técnica parecia mais simples, e a levar ao PO os pontos em que a regra gerava um custo de implementação relevante, em vez de contorná-la por conta própria.</p>
+
+          <p><strong>Transparência sobre os limites do que entreguei.</strong> Na rede neural, seria fácil apresentar só o número de acurácia. Preferi mostrar onde o modelo erra, retirar documentos repetidos que inflariam o resultado e pedir à equipe que conferisse os casos de rótulo duvidoso. Aprendi que um resultado honesto, com as limitações escritas, dá ao time e ao cliente mais confiança do que um número bonito sem contexto.</p>
 
         </div>
       </div></div>
